@@ -11,6 +11,7 @@ public static class MemoryMapData
     private static readonly HashSet<MemoryEntry.Line> revealed = new HashSet<MemoryEntry.Line>();
 
     public static event Action Changed;
+    public static event Action<MemoryEntry> Discovered;
 
     // Index of the current objective in MemoryObjectives
     public static int ObjectiveIndex { get; private set; }
@@ -23,6 +24,7 @@ public static class MemoryMapData
         revealed.Clear();
         ObjectiveIndex = 0;
         Changed = null;
+        Discovered = null;
     }
 
     public static void AdvanceObjective()
@@ -52,10 +54,11 @@ public static class MemoryMapData
         else if (lines[sameKey] < lineIndex)
             lines[sameKey] = lineIndex;
 
-        if (!line.needsEntryFound)
-            discovered.Add(entry);
+        bool newlyDiscovered = !line.needsEntryFound && discovered.Add(entry);
 
         Changed?.Invoke();
+        if (newlyDiscovered)
+            Discovered?.Invoke(entry);
     }
 
     public static bool IsRevealed(MemoryEntry entry, int lineIndex)
