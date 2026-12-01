@@ -1,16 +1,18 @@
 using System.Collections;
+using System;
 using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
 
 //CONTROLA O DIÁLOGO
-//COLOQUE EM UM OBJETO PARA CONFIGURAR O DIALOGO
+
 
 public class DialogoPlayer : MonoBehaviour
 {
     // O DialogoPlayer ativo na cena. Qualquer script lê com DialogoPlayer.Current; só esta classe altera
     public static DialogoPlayer Current { get; private set; }
-
+    //Avisa Que um diálogo terminou naturalmente(O jogador leu todas as mensagens)
+    public static event Action<DialogoSequencia> DialogoTerminado;
     // Existe um diálogo aberto agora?
     public static bool IsOpen => Current != null && Current._dialogoAtual != null;
 
@@ -201,6 +203,7 @@ public class DialogoPlayer : MonoBehaviour
         PararDigitacao();
         MostrarIndicador(false);
         _caixaDoDialogo.SetActive(false);
+        DialogoTerminado?.Invoke(_dialogoAtual);
         _dialogoAtual = null;
         _frameDaUltimaMudanca = Time.frameCount;
     }

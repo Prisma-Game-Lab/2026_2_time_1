@@ -29,13 +29,17 @@ public static class DialogoLog
         {
             _sequencias.RemoveAt(Capacidade);
         }
+
+        Debug.Log($"[DialogoLog] '{sequencia.name}' registrada. Total: {_sequencias.Count}"); //Temporário para debug
     }
 
     //Garante que o log esteja vazio em cada nova sessão
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void Resetar()
+    private static void Inicializar()
     {
-        _sequencias.Clear();
+       DialogoPlayer.DialogoTerminado -= Registrar; //Garante que Registrar será executado apenas uma vez  por diálogo terminado
+       DialogoPlayer.DialogoTerminado += Registrar;
+       _sequencias.Clear();
     }
 }
 
