@@ -10,7 +10,7 @@
                     "name": "Click",
                     "type": "Button",
                     "id": "a7d2e4f1-6c3b-4a8e-b5f9-2e1d7c0a6b38",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -46,7 +46,16 @@
                     "name": "ToggleMemoryMap",
                     "type": "Button",
                     "id": "b9e4c1a7-3d6f-4e2b-9a85-c71d2f4e8b16",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ToggleDialogueLog",
+                    "type": "Button",
+                    "id": "232990ef-cfe6-43d9-a8fc-e882c92da4b1",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -138,6 +147,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "ToggleMemoryMap",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7e7adaac-6cf6-4a0c-ad54-d006434f89e1",
+                    "path": "<Keyboard>/l",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ToggleDialogueLog",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

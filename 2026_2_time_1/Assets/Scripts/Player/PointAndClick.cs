@@ -40,7 +40,8 @@ public class PointAndClick : MonoBehaviour
         || InspectionManager.IsOpen
         || MemoryMapUI.IsOpen
         || DialogoPlayer.BloqueiaCliques
-        || (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject());
+        || (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        || DialogoLogUI.IsOpen;
 
     private void Update()
     {
