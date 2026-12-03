@@ -14,8 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _linhas:
   - _personagem: 
-    _texto: Testando o efeito do texto aparecendo na tela
-  - _personagem: 
-    _texto: Muito legal
-  - _personagem: 
-    _texto: "Perceba que o indicador s\xF3 aparece no fim da fala"
+    _texto: 'Testando o log
+
+'
