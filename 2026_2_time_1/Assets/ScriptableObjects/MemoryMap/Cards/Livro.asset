@@ -16,5 +16,5 @@ MonoBehaviour:
   image: {fileID: 0}
   lines:
   - key: 
-    text: Uma caneca...
+    text: "Um livro... Tem muitas p\xE1ginas, \xE9 mais pesado do que eu esperava."
     needsEntryFound: 0

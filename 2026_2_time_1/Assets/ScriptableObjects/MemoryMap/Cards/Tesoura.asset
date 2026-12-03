@@ -16,5 +16,5 @@ MonoBehaviour:
   image: {fileID: 0}
   lines:
   - key: 
-    text: 
+    text: "Uma tesoura... \xC9 bem leve."
     needsEntryFound: 0

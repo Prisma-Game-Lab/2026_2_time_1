@@ -19,7 +19,7 @@ MonoBehaviour:
     text: "\xC9 um cadeado de combina\xE7\xE3o."
     needsEntryFound: 0
   - key: code
-    text: "N\xE3o sei a combina\xE7\xE3o."
+    text: "N\xE3o sei a senha..."
     needsEntryFound: 0
   - key: code
     text: "Lembrei: a combina\xE7\xE3o era 6767"

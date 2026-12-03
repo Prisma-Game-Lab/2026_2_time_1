@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _linhas:
   - _personagem: 
-    _texto: "Est\xE1 muito escuro n\xE3o vejo nada..."
+    _texto: "Est\xE1 muito escuro. N\xE3o consigo enxergar muito bem..."

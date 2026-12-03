@@ -16,5 +16,5 @@ MonoBehaviour:
   image: {fileID: 0}
   lines:
   - key: 
-    text: "Uma frigideira... N\xE3o \xE9 pesada."
+    text: "Uma fita cassete... N\xE3o \xE9 pesada."
     needsEntryFound: 0

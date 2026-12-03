@@ -16,5 +16,5 @@ MonoBehaviour:
   image: {fileID: 0}
   lines:
   - key: 
-    text: 
+    text: "Um alicate... \xC9 levemente pesado.\n"
     needsEntryFound: 0

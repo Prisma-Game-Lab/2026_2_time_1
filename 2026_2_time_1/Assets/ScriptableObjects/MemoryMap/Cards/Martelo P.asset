@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: 
   image: {fileID: 0}
-  lines: []
+  lines:
+  - key: 
+    text: "Um martelo pequeno... \xC9 pesado, mesmo sendo menor que o normal.\n"
+    needsEntryFound: 0
