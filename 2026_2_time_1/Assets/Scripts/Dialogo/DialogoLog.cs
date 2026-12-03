@@ -30,7 +30,6 @@ public static class DialogoLog
             _sequencias.RemoveAt(Capacidade);
         }
 
-        Debug.Log($"[DialogoLog] '{sequencia.name}' registrada. Total: {_sequencias.Count}"); //Temporário para debug
     }
 
     //Garante que o log esteja vazio em cada nova sessão
