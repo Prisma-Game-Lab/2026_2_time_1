@@ -67,6 +67,16 @@ public class GameManager : MonoBehaviour
         StartCoroutine(ReturnFromMemoryRoutine());
     }
 
+    // Esquece qualquer memoria em andamento. O SaveSystem chama isto ao carregar uma cena "de fora"
+    // (novo jogo, continuar, voltar ao menu), pois isso descarrega as cenas congeladas.
+    public void ResetMemoryState()
+    {
+        StopAllCoroutines();
+        frozenScenes.Clear();
+        memoryScenes.Clear();
+        IsTransitioning = false;
+    }
+
     private IEnumerator LoadMemoryRoutine(string sceneName)
     {
         IsTransitioning = true;

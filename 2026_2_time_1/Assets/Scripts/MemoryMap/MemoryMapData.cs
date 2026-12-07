@@ -77,4 +77,57 @@ public static class MemoryMapData
             ? string.Join("\n", lines.ConvertAll(i => entry.Lines[i].text))
             : "";
     }
+
+    // ---- Usado pelo sistema de save ----
+
+    // Apaga tudo (novo jogo / carregar). Mantem os eventos, so avisa que mudou
+    public static void Clear()
+    {
+        shown.Clear();
+        discovered.Clear();
+        revealed.Clear();
+        ObjectiveIndex = 0;
+        Changed?.Invoke();
+    }
+
+    public static void ExportEntry(MemoryEntry entry, out bool isDiscovered, out List<int> shownLines, out List<int> revealedLines)
+    {
+        isDiscovered = discovered.Contains(entry);
+        shownLines = shown.TryGetValue(entry, out List<int> lines) ? new List<int>(lines) : new List<int>();
+        revealedLines = new List<int>();
+        for (int i = 0; i < entry.Lines.Count; i++)
+        {
+            if (revealed.Contains(entry.Lines[i]))
+                revealedLines.Add(i);
+        }
+    }
+
+    // Restaura sem disparar Discovered (nao deve aparecer "foi adicionado ao Mapa de Memorias" de novo)
+    public static void RestoreEntry(MemoryEntry entry, bool isDiscovered, List<int> shownLines, List<int> revealedLines)
+    {
+        if (entry == null)
+            return;
+
+        int count = entry.Lines.Count;
+        foreach (int i in revealedLines)
+        {
+            if (i >= 0 && i < count)
+                revealed.Add(entry.Lines[i]);
+        }
+
+        List<int> validShown = shownLines.FindAll(i => i >= 0 && i < count);
+        if (validShown.Count > 0)
+            shown[entry] = validShown;
+
+        if (isDiscovered)
+            discovered.Add(entry);
+
+        Changed?.Invoke();
+    }
+
+    public static void RestoreObjective(int index)
+    {
+        ObjectiveIndex = Mathf.Max(0, index);
+        Changed?.Invoke();
+    }
 }

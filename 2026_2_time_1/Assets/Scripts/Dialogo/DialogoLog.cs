@@ -40,5 +40,23 @@ public static class DialogoLog
        DialogoPlayer.DialogoTerminado += Registrar;
        _sequencias.Clear();
     }
-}
 
+    // Usado pelo sistema de save
+    public static void Clear()
+    {
+        _sequencias.Clear();
+    }
+
+    public static void Restore(IEnumerable<DialogoSequencia> newestFirst)
+    {
+        _sequencias.Clear();
+        if (newestFirst == null)
+            return;
+
+        foreach (DialogoSequencia sequencia in newestFirst)
+        {
+            if (sequencia != null && !_sequencias.Contains(sequencia) && _sequencias.Count < Capacidade)
+                _sequencias.Add(sequencia);
+        }
+    }
+}

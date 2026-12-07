@@ -40,6 +40,19 @@ public class PauseMenuScript : MonoBehaviour
         SceneManager.LoadScene(0);
     }
 
+    // Liga a um botao do menu de pause, se quiser um "Salvar" manual
+    public void SaveGame()
+    {
+        SaveSystem.Save();
+    }
+
+        // Liga ao botão "carregar" do menu de pause
+    public void LoadGame()
+    {
+        Time.timeScale = 1;
+        SaveSystem.ContinueGame();
+    }
+
     public void Continue()
     {
         gamePaused = false;

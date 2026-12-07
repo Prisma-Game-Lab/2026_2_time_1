@@ -69,4 +69,48 @@ public class ConnectionPuzzleState : MonoBehaviour
         }
     }
     public static void ClearAll() => saved.Clear();
+
+    // Usado pelo sistema de save
+    public class Snapshot
+    {
+        public string key;
+        public ConnectionPuzzleLayout layout;
+        public bool isSolved;
+        public Slot[] slots;
+    }
+
+    public static List<Snapshot> ExportAll()
+    {
+        List<Snapshot> list = new List<Snapshot>();
+        foreach (KeyValuePair<string, Data> pair in saved)
+        {
+            Data d = pair.Value;
+            if (d.Layout == null || d.Slots == null)
+                continue;
+
+            list.Add(new Snapshot
+            {
+                key = pair.Key,
+                layout = d.Layout,
+                isSolved = d.IsSolved,
+                slots = (Slot[])d.Slots.Clone(),
+            });
+        }
+        return list;
+    }
+
+    public static void ImportAll(List<Snapshot> snapshots)
+    {
+        saved.Clear();
+        if (snapshots == null)
+            return;
+
+        foreach (Snapshot s in snapshots)
+        {
+            if (string.IsNullOrEmpty(s.key) || s.layout == null || s.slots == null)
+                continue;
+
+            saved[s.key] = new Data { Layout = s.layout, IsSolved = s.isSolved, Slots = s.slots };
+        }
+    }
 }

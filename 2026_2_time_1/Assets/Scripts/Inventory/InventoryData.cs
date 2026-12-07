@@ -41,6 +41,11 @@ public static class InventoryData
     {
         containers.Remove(key);
     }
+    // Usado pelo sistema de save (novo jogo / carregar)
+    public static void ClearAll()
+    {
+        containers.Clear();
+    }
     public static bool WasCollected(CollectibleItem item, Scene scene)
     {
         return item != null && Get(KeyFor(scene)).Collected.Contains(item);

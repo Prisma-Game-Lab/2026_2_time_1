@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7eab8b4639849924bb71031024ac24ba, type: 3}
+  m_Name: SaveRegistry
+  m_EditorClassIdentifier: 
+  entries:
+  - id: 0113473c265bf3844a8d6dadcbdf0036
+    asset: {fileID: 11400000, guid: 0113473c265bf3844a8d6dadcbdf0036, type: 2}
+  - id: 17b6a987170934b4299974abd096a37b
+    asset: {fileID: 11400000, guid: 17b6a987170934b4299974abd096a37b, type: 2}
+  - id: 1ed28791bec269644a136040b4f1a21e
+    asset: {fileID: 11400000, guid: 1ed28791bec269644a136040b4f1a21e, type: 2}
+  - id: 2af5ff51367882540847ad219220bb4b
+    asset: {fileID: 11400000, guid: 2af5ff51367882540847ad219220bb4b, type: 2}
+  - id: 51221d42b2cb40248bcc4843f83f4d4f
+    asset: {fileID: 11400000, guid: 51221d42b2cb40248bcc4843f83f4d4f, type: 2}
+  - id: 77ba0055b05c31147afe946a7e803edb
+    asset: {fileID: 11400000, guid: 77ba0055b05c31147afe946a7e803edb, type: 2}
+  - id: 7d10e97148b15374b972247418a25d57
+    asset: {fileID: 11400000, guid: 7d10e97148b15374b972247418a25d57, type: 2}
+  - id: 80d3ae6fc17243b4ef5a6b7c8d9eafb6
+    asset: {fileID: 11400000, guid: 80d3ae6fc17243b4ef5a6b7c8d9eafb6, type: 2}
+  - id: 9049ca374503a3342b09e49858a96438
+    asset: {fileID: 11400000, guid: 9049ca374503a3342b09e49858a96438, type: 2}
+  - id: a00d8a7732fc9bd4e9c084cc106a9884
+    asset: {fileID: 11400000, guid: a00d8a7732fc9bd4e9c084cc106a9884, type: 2}
+  - id: a838cfda6b830414fa87aef93d5b4c7a
+    asset: {fileID: 11400000, guid: a838cfda6b830414fa87aef93d5b4c7a, type: 2}
+  - id: c4983e2db456b3343ad6918dc10aa768
+    asset: {fileID: 11400000, guid: c4983e2db456b3343ad6918dc10aa768, type: 2}
+  - id: c4df30cb00150a74eb3c295ae7dd7f26
+    asset: {fileID: 11400000, guid: c4df30cb00150a74eb3c295ae7dd7f26, type: 2}
+  - id: c84b1d3d5a799cb41b5c46772d89820f
+    asset: {fileID: 11400000, guid: c84b1d3d5a799cb41b5c46772d89820f, type: 2}
+  - id: e17d195ce4cb6f140a9f56cc218037b9
+    asset: {fileID: 11400000, guid: e17d195ce4cb6f140a9f56cc218037b9, type: 2}
+  - id: e6fadd48529363f4b8ecd8f5ef7d0958
+    asset: {fileID: 11400000, guid: e6fadd48529363f4b8ecd8f5ef7d0958, type: 2}
+  - id: fa459dfaf979c3544bccc60a15682e36
+    asset: {fileID: 11400000, guid: fa459dfaf979c3544bccc60a15682e36, type: 2}
+  - id: fd7ee5a360949e14684ef212b88c8d86
+    asset: {fileID: 11400000, guid: fd7ee5a360949e14684ef212b88c8d86, type: 2}

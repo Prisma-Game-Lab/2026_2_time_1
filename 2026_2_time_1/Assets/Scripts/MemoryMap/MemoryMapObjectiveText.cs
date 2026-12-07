@@ -17,6 +17,10 @@ public class MemoryMapObjectiveText : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetShown() => shownIndex = 0;
 
+    // Usado pelo sistema de save: depois de carregar/limpar, o objetivo "ja mostrado" passa a ser o atual,
+    // para o texto nao fazer o fade de "objetivo novo" ao abrir o mapa
+    public static void SyncToData() => shownIndex = MemoryMapData.ObjectiveIndex;
+
     private void Awake()
     {
         text = GetComponent<TMP_Text>();
