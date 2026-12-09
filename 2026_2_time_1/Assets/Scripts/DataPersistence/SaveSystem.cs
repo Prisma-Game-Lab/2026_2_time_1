@@ -4,25 +4,15 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Save/Load do jogo (1 slot, arquivo JSON em Application.persistentDataPath).
-//
-// NAO ha save automatico: o jogo so salva quando alguem chama SaveSystem.Save()
-// (por exemplo o botao "salvar" do menu de pause), e isso so funciona depois de NewGame()
-// ou ContinueGame().
-//
-// Nunca salva dentro de uma memoria nem nas cenas de menu: o save sempre aponta para uma sala
-// "normal".
 public static class SaveSystem
 {
     public const int CurrentVersion = 1;
 
     private const string FileName = "savegame.json";
 
-    // Cenas que NAO sao parte do jogo em si. Se renomear o menu, mude aqui.
+    // se renomear o menu muda aq
     private static readonly HashSet<string> nonGameplayScenes = new HashSet<string> { "Menu", "Options" };
 
-    // So salva depois de NewGame()/ContinueGame(). Assim, dar Play direto numa cena de teste
-    // no Editor nao sobrescreve o seu save de verdade.
     private static bool sessionActive;
 
     public static string FilePath => Path.Combine(Application.persistentDataPath, FileName);
@@ -31,19 +21,12 @@ public static class SaveSystem
 
     public static bool HasSave => File.Exists(FilePath) || File.Exists(BackupPath);
 
-    // ---------------------------------------------------------------- API publica
-
-    // Comeca um jogo do zero: limpa todo o estado em memoria. O arquivo antigo so e
-    // sobrescrito no primeiro autosave.
     public static void NewGame()
     {
         ClearRuntimeState();
         sessionActive = true;
         Time.timeScale = 1f;
     }
-
-    // Le o save, aplica o estado e carrega a sala em que o jogador estava.
-    // Retorna false se nao ha save (ou se ele esta corrompido).
     public static bool ContinueGame()
     {
         if (!TryRead(out GameData data))
@@ -65,7 +48,6 @@ public static class SaveSystem
         return true;
     }
 
-    // Permite salvar numa cena de teste (ex.: uma cena que voce abriu direto no Editor)
     public static void StartSession()
     {
         sessionActive = true;
@@ -99,7 +81,6 @@ public static class SaveSystem
         }
     }
 
-    // ---------------------------------------------------------------- Troca de cena
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
@@ -116,11 +97,9 @@ public static class SaveSystem
 
     private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // Memorias entram de forma aditiva
         if (mode != LoadSceneMode.Single)
             return;
 
-        // Carregar uma cena normalmente descarrega as cenas congeladas pelo GameManager
         GameManager gm = GameManager.Instance;
         if (gm != null && gm.IsInMemory)
             gm.ResetMemoryState();
@@ -136,7 +115,6 @@ public static class SaveSystem
         return scene.IsValid() && !nonGameplayScenes.Contains(scene.name);
     }
 
-    // ---------------------------------------------------------------- Capturar / aplicar
 
     private static GameData Capture()
     {
@@ -150,7 +128,6 @@ public static class SaveSystem
             worldFlags = WorldState.Export(),
         };
 
-        // Inventario principal (os das memorias sao temporarios e nao entram no save)
         InventoryData.Container main = InventoryData.Get(InventoryData.MainKey);
         foreach (CollectibleItem item in main.Slots)
             data.inventory.slots.Add(registry.IdOf(item));
@@ -161,7 +138,6 @@ public static class SaveSystem
                 data.inventory.collected.Add(id);
         }
 
-        // Mapa de Memorias
         data.memoryMap.objectiveIndex = MemoryMapData.ObjectiveIndex;
         foreach (MemoryEntry entry in registry.All<MemoryEntry>())
         {
@@ -178,7 +154,6 @@ public static class SaveSystem
             });
         }
 
-        // Puzzle de circuito (progresso parcial dos tiles)
         foreach (ConnectionPuzzleState.Snapshot snapshot in ConnectionPuzzleState.ExportAll())
         {
             ConnectionPuzzleSave puzzle = new ConnectionPuzzleSave
@@ -199,7 +174,6 @@ public static class SaveSystem
             data.connectionPuzzles.Add(puzzle);
         }
 
-        // Log de dialogos
         foreach (DialogoSequencia sequence in DialogoLog.Sequencias)
         {
             string id = registry.IdOf(sequence);
@@ -229,7 +203,6 @@ public static class SaveSystem
             if (item != null)
                 main.Collected.Add(item);
         }
-        // Quem esta na mochila tambem conta como coletado
         foreach (CollectibleItem item in main.Slots)
         {
             if (item != null)
@@ -296,10 +269,6 @@ public static class SaveSystem
             gm.ResetMemoryState();
     }
 
-    // ---------------------------------------------------------------- Arquivo
-
-    // Escreve num arquivo temporario e so depois troca o save: se o jogo fechar no meio da
-    // escrita, o save anterior continua intacto. O .bak guarda o save anterior como reserva.
     private static void WriteAtomic(string json)
     {
         string path = FilePath;

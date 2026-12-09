@@ -5,13 +5,6 @@ using UnityEngine;
 using UnityEditor;
 #endif
 
-// Lista de todos os ScriptableObjects que o save precisa reconhecer (itens coletaveis, entradas do
-// Mapa de Memorias, tiles/layouts do puzzle de circuito e sequencias de dialogo).
-// O arquivo de save guarda o GUID de cada asset; aqui o GUID volta a virar o asset.
-//
-// Voce nao precisa preencher nada na mao: no Editor o registro e criado em Assets/Resources e
-// atualizado sozinho ao dar Play ou fazer Build. Se criar um asset novo e quiser atualizar na hora:
-// Tools > Save > Refresh Registry.
 public class SaveRegistry : ScriptableObject
 {
     [Serializable]
@@ -59,7 +52,6 @@ public class SaveRegistry : ScriptableObject
         }
     }
 
-    // asset -> id (vazio se o asset for nulo ou nao estiver no registro)
     public string IdOf(UnityEngine.Object asset)
     {
         if (asset == null)
@@ -73,7 +65,6 @@ public class SaveRegistry : ScriptableObject
         return "";
     }
 
-    // id -> asset (nulo se nao existir mais, por exemplo se o asset foi apagado)
     public T Find<T>(string id) where T : UnityEngine.Object
     {
         if (string.IsNullOrEmpty(id))

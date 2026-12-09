@@ -4,7 +4,7 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-// Garante que o registro esta atualizado em todo Build e traz alguns atalhos de desenvolvimento.
+// Garante que o registro esta atualizado em toda Build e traz alguns atalhos de desenvolvimento.
 public class SaveRegistryBuildHook : IPreprocessBuildWithReport
 {
     public int callbackOrder => 0;
