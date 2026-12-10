@@ -3,32 +3,30 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-
 public class ConnectionCell : MonoBehaviour, IPointerDownHandler, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     [SerializeField] private Image tileImage;
-
     private bool dragStarted;
     private bool draggingTile;
     private float currentAngle;
     private float targetAngle;
-
+    private Graphic background;
+    private Color backgroundColor;
     public ConnectionPuzzleView View { get; private set; }
     public int Index { get; private set; }
     public Image TileImage => tileImage;
     public RectTransform Rect => (RectTransform)transform;
-
     public void Init(ConnectionPuzzleView view, int index)
     {
         View = view;
         Index = index;
-        if (!TryGetComponent(out Graphic background))
+        if (!TryGetComponent(out background))
         {
             background = gameObject.AddComponent<Image>();
             background.color = Color.clear;
         }
         background.raycastTarget = true;
-
+        backgroundColor = background.color;
         if (tileImage == null)
         {
             tileImage = new GameObject("Tile", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
@@ -57,7 +55,11 @@ public class ConnectionCell : MonoBehaviour, IPointerDownHandler, IPointerClickH
     {
         tileImage.enabled = visible && tileImage.sprite != null;
     }
-
+    public void SetLocked(bool locked, Color lockedColor)
+    {
+        if (background != null)
+            background.color = locked ? lockedColor : backgroundColor;
+    }
     private void Update()
     {
         if (View == null || Mathf.Approximately(Mathf.DeltaAngle(currentAngle, targetAngle), 0f))
@@ -65,17 +67,14 @@ public class ConnectionCell : MonoBehaviour, IPointerDownHandler, IPointerClickH
         currentAngle = Mathf.MoveTowardsAngle(currentAngle, targetAngle, View.RotationSpeed * Time.unscaledDeltaTime);
         ApplyAngle();
     }
-
     private void ApplyAngle()
     {
         tileImage.rectTransform.localEulerAngles = new Vector3(0f, 0f, currentAngle);
     }
-
     public void OnPointerDown(PointerEventData eventData)
     {
         dragStarted = false;
     }
-
     public void OnPointerClick(PointerEventData eventData)
     {
         if (View == null || dragStarted)

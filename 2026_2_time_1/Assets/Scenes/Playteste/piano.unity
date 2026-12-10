@@ -463,6 +463,8 @@ GameObject:
   m_Component:
   - component: {fileID: 244616968}
   - component: {fileID: 244616969}
+  - component: {fileID: 244616971}
+  - component: {fileID: 244616970}
   m_Layer: 0
   m_Name: Wall
   m_TagString: Untagged
@@ -537,6 +539,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &244616970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244616967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96b252d6bdb5dff4d8220b080691024e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  background: {fileID: 244616969}
+  variants:
+  - label: 
+    requiredStates: []
+    background: {fileID: 0}
+    objectsToShow:
+    - {fileID: 2039220282}
+  - label: 
+    requiredStates:
+    - Luz
+    background: {fileID: 21300000, guid: 4b7062b698f7eb84e9723c5cb8cd89a3, type: 3}
+    objectsToShow:
+    - {fileID: 1647977663}
+  logState: 1
+--- !u!114 &244616971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244616967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0eb95d6d204d0e4985ccb65b1276599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  changeSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1001 &254406433
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2432,65 +2479,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 943940607}
   m_CullTransparentMesh: 1
---- !u!1 &958846764
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 958846766}
-  - component: {fileID: 958846765}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &958846765
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 958846764}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebeb5c01c0fc01149924b27a5f9aac7a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  stateId: piano
-  background: {fileID: 244616969}
-  revealedBackground: {fileID: 21300000, guid: 4b7062b698f7eb84e9723c5cb8cd89a3, type: 3}
-  objectsToHide:
-  - {fileID: 2039220282}
-  objectsToShow:
-  - {fileID: 1647977663}
-  revealSound:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  logState: 1
---- !u!4 &958846766
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 958846764}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.7840786, y: 1.5129954, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -4232,6 +4220,18 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6257958838516404676, guid: 068d4748465d3d447863efa4507dcea4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6257958838516404676, guid: 068d4748465d3d447863efa4507dcea4, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6257958838516404676, guid: 068d4748465d3d447863efa4507dcea4, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5590,7 +5590,6 @@ SceneRoots:
   - {fileID: 1801458679}
   - {fileID: 1647977662}
   - {fileID: 1912553193}
-  - {fileID: 958846766}
   - {fileID: 1399845173}
   - {fileID: 1602649867}
   - {fileID: 2039220287}
