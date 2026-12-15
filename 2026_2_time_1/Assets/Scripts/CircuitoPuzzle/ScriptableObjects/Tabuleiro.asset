@@ -227,7 +227,7 @@ MonoBehaviour:
     locked: 1
   startCell: {x: 0, y: 0}
   startSide: 8
-  endCell: {x: 4, y: 0}
+  endCell: {x: 5, y: 3}
   endSide: 2
   hasSecondEnd: 0
   secondEndCell: {x: 3, y: 1}
