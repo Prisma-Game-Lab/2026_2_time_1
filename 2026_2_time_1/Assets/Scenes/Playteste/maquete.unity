@@ -1382,7 +1382,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: aca21931e68fada4386cabb11b180e3b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6ccad678988e9c440bcd18b08db091dc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1403,7 +1403,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 1.22, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.35, z: 1}
+  m_LocalScale: {x: 0.39896983, y: 0.33806324, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1218885262}
@@ -1449,7 +1449,7 @@ MonoBehaviour:
   - label: 
     requiredStates:
     - Luz
-    background: {fileID: 21300000, guid: 57ced6148221ef84ba5b68e9b71239fa, type: 3}
+    background: {fileID: 21300000, guid: db120cdb19cea7841a43893e024ec93c, type: 3}
     objectsToShow:
     - {fileID: 717939665}
   logState: 1
@@ -1467,7 +1467,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6394577916276525667, guid: 0b3cf498deb12ab4895f07d616abb68e, type: 3}
       propertyPath: sceneName
-      value: piano
+      value: Relogio
       objectReference: {fileID: 0}
     - target: {fileID: 8158527770017490507, guid: 0b3cf498deb12ab4895f07d616abb68e, type: 3}
       propertyPath: m_Size.x

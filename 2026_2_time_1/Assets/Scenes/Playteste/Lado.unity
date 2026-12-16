@@ -577,7 +577,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0.5, z: 0}
-  m_LocalScale: {x: 0.57, y: 0.432, z: 1}
+  m_LocalScale: {x: 0.49513403, y: 0.40898255, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1218885262}
@@ -623,7 +623,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: ccf1547d0ee7d0949b6c5594fc683bc2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ba8cb3f4401a0f94cb770f9e83d992ca, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -675,20 +675,20 @@ MonoBehaviour:
   - label: 
     requiredStates:
     - AbriuPorta
-    background: {fileID: 21300000, guid: b6bef1be700a2c941b301c512f5ef395, type: 3}
+    background: {fileID: 21300000, guid: 6f3dc8a6e19482d4fac099385952bc32, type: 3}
     objectsToShow:
     - {fileID: 1080500530}
   - label: 
     requiredStates:
     - Luz
-    background: {fileID: 21300000, guid: 87bae4623fc52ee40af5877ca2f40b30, type: 3}
+    background: {fileID: 21300000, guid: 7cad2ec4ec049f84ea0044ac3879a817, type: 3}
     objectsToShow:
     - {fileID: 1689706101}
   - label: 
     requiredStates:
     - Luz
     - AbriuPorta
-    background: {fileID: 21300000, guid: f95314126d842734abeeff8fedd934be, type: 3}
+    background: {fileID: 21300000, guid: 2010bed33bf39114d9c5c33d2a767997, type: 3}
     objectsToShow:
     - {fileID: 1080500530}
   logState: 1
@@ -963,7 +963,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6394577916276525667, guid: 0b3cf498deb12ab4895f07d616abb68e, type: 3}
       propertyPath: sceneName
-      value: piano
+      value: Relogio
       objectReference: {fileID: 0}
     - target: {fileID: 8158527770017490507, guid: 0b3cf498deb12ab4895f07d616abb68e, type: 3}
       propertyPath: m_Size.x

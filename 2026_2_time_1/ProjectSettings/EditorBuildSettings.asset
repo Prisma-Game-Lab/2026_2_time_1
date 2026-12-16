@@ -18,8 +18,14 @@ EditorBuildSettings:
     path: Assets/Scenes/Playteste/Lado.unity
     guid: 836ab3e4949cc1c4aa24db53f65c4cdf
   - enabled: 1
+    path: Assets/Scenes/Playteste/Cuzinha.unity
+    guid: bede0d97aa8c2df4db6cbe54ac6998ac
+  - enabled: 1
     path: Assets/Scenes/Playteste/maquete.unity
     guid: 6806adea2fa34354da1cd84966567914
+  - enabled: 1
+    path: Assets/Scenes/Playteste/Relogio.unity
+    guid: 4fb9a49e8e19ba24ab792506df7368b2
   - enabled: 1
     path: Assets/Scenes/Memories/Memory2.unity
     guid: 77cca91b268a0e644a9d1a042ea40337
