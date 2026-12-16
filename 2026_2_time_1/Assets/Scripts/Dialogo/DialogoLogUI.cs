@@ -145,7 +145,7 @@ public class DialogoLogUI : MonoBehaviour
             Fechar();
         }
 
-        else if(MemoryMapUI.IsOpen || Inventory.Current != null && Inventory.Current.IsOpen)
+        else if(MemoryMapUI.IsOpen)
         {
             Fechar();
         }
@@ -157,8 +157,7 @@ public class DialogoLogUI : MonoBehaviour
         //um diálogo está acontecendo,
         //o mapa de memorias está aberto,
         //uma inspeção está acontecendo,
-        //o inventário está aberto,
         //está em uma transição de cena.
-        return !DialogoPlayer.IsOpen && !MemoryMapUI.IsOpen && !InspectionManager.IsOpen && !(Inventory.Current != null && Inventory.Current.IsOpen) && !(GameManager.Instance != null && GameManager.Instance.IsTransitioning); 
+        return !DialogoPlayer.IsOpen && !MemoryMapUI.IsOpen && !InspectionManager.IsOpen && !(GameManager.Instance != null && GameManager.Instance.IsTransitioning); 
     }
 }

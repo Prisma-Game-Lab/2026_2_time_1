@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _linhas:
   - _personagem: 
-    _texto: 'Testando o log
+    _texto: Testando o log
+  - _personagem: 
+    _texto: 'Frase expandida com sucesso
 
 '
