@@ -28,7 +28,12 @@ public class DialogoLogUI : MonoBehaviour
     private void Reconstruir()
     {
         AplicarLargura();
-        
+        if(_entradaPrefab == null)
+        {
+            Debug.LogError($"[DialogoLog] Entrada Prefab está vazio em '{name}'", this);
+            return;
+        }
+
         foreach(Transform child in _conteudo)
         {
             Destroy(child.gameObject);
