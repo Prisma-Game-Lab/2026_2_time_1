@@ -16,7 +16,7 @@ MonoBehaviour:
   height: 7
   cells:
   - tile: {fileID: 11400000, guid: a838cfda6b830414fa87aef93d5b4c7a, type: 2}
-    rotation: 0
+    rotation: 2
     fixedPosition: 1
     fixedRotation: 0
     locked: 0
