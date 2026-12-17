@@ -231,6 +231,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MemoryMap
       objectReference: {fileID: 0}
+    - target: {fileID: 6764249574063174587, guid: 7fc29d5eb06142a3de4f5a6b7c8d9ea5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -748,7 +752,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7274786705514084810, guid: 2cc1229c2ece547478fe1b8e17c213fc, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1633,7 +1637,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 7.2, y: 7.2, z: 0.05}
+  m_Size: {x: 5.2, y: 5.1, z: 0.05}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &2004314343
 MonoBehaviour:
@@ -1705,7 +1709,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 03654ab051e593043baf13669a6115fc, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7e0726509b4f9ef48b2c569f6536b2d4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1725,7 +1729,7 @@ Transform:
   m_GameObject: {fileID: 2004314341}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.81, y: 2.08, z: -7.33}
+  m_LocalPosition: {x: 2.32, y: 2.08, z: -7.33}
   m_LocalScale: {x: 0.091615, y: 0.08999233, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

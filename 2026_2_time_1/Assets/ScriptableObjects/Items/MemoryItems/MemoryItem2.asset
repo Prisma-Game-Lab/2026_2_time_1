@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: MemoryItem2
   m_EditorClassIdentifier: 
   itemName: 
-  sprite: {fileID: 21300000, guid: 03654ab051e593043baf13669a6115fc, type: 3}
+  sprite: {fileID: 21300000, guid: 7e0726509b4f9ef48b2c569f6536b2d4, type: 3}
   memorySceneName: maquete
