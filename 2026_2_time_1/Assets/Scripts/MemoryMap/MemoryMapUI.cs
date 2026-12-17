@@ -9,7 +9,7 @@ public class MemoryMapUI : MonoBehaviour
 
     [SerializeField] private InputActionAsset inputActions;
     [SerializeField] private GameObject panel;
-    [SerializeField] private MemoryMapBoard board;
+    [SerializeField] private MemoryMapNotebook notebook;
 
     private InputActionMap playerMap;
     private InputAction toggleAction;
@@ -21,8 +21,8 @@ public class MemoryMapUI : MonoBehaviour
         playerMap = inputActions.FindActionMap("Player", throwIfNotFound: true);
         toggleAction = playerMap.FindAction("ToggleMemoryMap", throwIfNotFound: true);
         cancelAction = playerMap.FindAction("Cancel", throwIfNotFound: true);
-        if (board == null)
-            board = GetComponentInChildren<MemoryMapBoard>(true);
+        if (notebook == null)
+            notebook = GetComponentInChildren<MemoryMapNotebook>(true);
         panel.SetActive(false);
     }
 
@@ -44,18 +44,7 @@ public class MemoryMapUI : MonoBehaviour
         if (toggleAction.WasPressedThisFrame())
             SetOpen(!panel.activeSelf);
         else if (panel.activeSelf && cancelAction.WasPressedThisFrame())
-        {
-            bool rightClick = Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
-            if (rightClick)
-            {
-                if (board != null)
-                    board.ZoomOut();
-            }
-            else
-            {
-                SetOpen(false);
-            }
-        }
+            SetOpen(false);
     }
 
     public void SetOpen(bool open)
@@ -64,7 +53,7 @@ public class MemoryMapUI : MonoBehaviour
             closedFrame = Time.frameCount;
         bool opening = open && !panel.activeSelf;
         panel.SetActive(open);
-        if (opening && board != null)
-            board.ShowCurrentArea();
+        if (opening && notebook != null)
+            notebook.ShowCurrentArea();
     }
 }

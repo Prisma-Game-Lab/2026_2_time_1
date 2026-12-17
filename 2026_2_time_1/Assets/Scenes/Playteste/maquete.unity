@@ -2943,7 +2943,19 @@ MonoBehaviour:
   item: {fileID: 11400000, guid: a035fb38b9506c4448a0a84b9233ae97, type: 2}
   onInteracted:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 16127d32f8f29b144be7540e7b10d19d, type: 2}
+        m_TargetAssemblyTypeName: MemoryEntry, Assembly-CSharp
+        m_MethodName: Reveal
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   fitColliderToSprite: 1
 --- !u!212 &1026455203
 SpriteRenderer:
@@ -4580,7 +4592,19 @@ MonoBehaviour:
   item: {fileID: 11400000, guid: 75875ea057b2c6c4c8d203cfe435c854, type: 2}
   onInteracted:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 49d589e24e9869140aebe751686c6b0e, type: 2}
+        m_TargetAssemblyTypeName: MemoryEntry, Assembly-CSharp
+        m_MethodName: Reveal
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   fitColliderToSprite: 1
 --- !u!212 &1434602936
 SpriteRenderer:

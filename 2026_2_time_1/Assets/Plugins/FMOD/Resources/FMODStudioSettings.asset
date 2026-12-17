@@ -403,17 +403,17 @@ MonoBehaviour:
   RealChannelSettings: []
   Plugins: []
   MasterBanks:
-  - Desktop/Master
+  - Master
   - Desktop/Master
   Banks:
-  - Desktop/Ambience
+  - Ambience
   - Desktop/Ambience
   - Desktop/MX
   - Desktop/Piano
   - Desktop/SFX
-  - Desktop/SFX
   - MX
   - Piano
+  - SFX
   BanksToLoad: []
   LiveUpdatePort: 9264
   EnableMemoryTracking: 0

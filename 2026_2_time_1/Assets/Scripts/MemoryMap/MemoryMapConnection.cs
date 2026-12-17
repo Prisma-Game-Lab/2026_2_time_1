@@ -1,9 +1,8 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 [ExecuteAlways]
 [RequireComponent(typeof(RectTransform), typeof(CanvasGroup))]
-public class MemoryMapConnection : MonoBehaviour, IPointerClickHandler
+public class MemoryMapConnection : MonoBehaviour
 {
     [SerializeField] private MemoryMapCard from;
     [SerializeField] private MemoryMapCard to;
@@ -22,19 +21,6 @@ public class MemoryMapConnection : MonoBehaviour, IPointerClickHandler
     private void OnDisable()
     {
         MemoryMapData.Changed -= Refresh;
-    }
-
-    // Clicking the string zooms to the area of the card at its other end
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        MemoryMapBoard board = GetComponentInParent<MemoryMapBoard>();
-        if (eventData.button != PointerEventData.InputButton.Left || board == null)
-            return;
-
-        MemoryMapArea fromArea = board.AreaOf(from);
-        MemoryMapArea toArea = board.AreaOf(to);
-        if (fromArea != toArea)
-            board.ZoomTo(board.CurrentArea == toArea ? fromArea : toArea);
     }
 
     private void LateUpdate()
