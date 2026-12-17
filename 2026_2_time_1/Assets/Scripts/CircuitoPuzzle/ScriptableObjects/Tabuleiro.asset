@@ -229,6 +229,6 @@ MonoBehaviour:
   startSide: 8
   endCell: {x: 5, y: 3}
   endSide: 2
-  hasSecondEnd: 0
-  secondEndCell: {x: 3, y: 1}
-  secondEndSide: 2
+  hasSecondEnd: 1
+  secondEndCell: {x: 4, y: 6}
+  secondEndSide: 4
