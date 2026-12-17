@@ -145,9 +145,14 @@ MonoBehaviour:
     fixedPosition: 1
     fixedRotation: 0
     locked: 1
-  - tile: {fileID: 11400000, guid: 2af5ff51367882540847ad219220bb4b, type: 2}
+  - tile: {fileID: 11400000, guid: a838cfda6b830414fa87aef93d5b4c7a, type: 2}
     rotation: 0
     fixedPosition: 0
+    fixedRotation: 0
+    locked: 1
+  - tile: {fileID: 11400000, guid: 7d10e97148b15374b972247418a25d57, type: 2}
+    rotation: 0
+    fixedPosition: 1
     fixedRotation: 0
     locked: 1
   - tile: {fileID: 11400000, guid: 7d10e97148b15374b972247418a25d57, type: 2}
@@ -162,10 +167,15 @@ MonoBehaviour:
     locked: 1
   - tile: {fileID: 11400000, guid: 2af5ff51367882540847ad219220bb4b, type: 2}
     rotation: 0
-    fixedPosition: 1
+    fixedPosition: 0
     fixedRotation: 0
     locked: 1
   - tile: {fileID: 11400000, guid: a838cfda6b830414fa87aef93d5b4c7a, type: 2}
+    rotation: 0
+    fixedPosition: 1
+    fixedRotation: 0
+    locked: 1
+  - tile: {fileID: 11400000, guid: 2af5ff51367882540847ad219220bb4b, type: 2}
     rotation: 0
     fixedPosition: 0
     fixedRotation: 0
@@ -175,22 +185,12 @@ MonoBehaviour:
     fixedPosition: 1
     fixedRotation: 0
     locked: 1
-  - tile: {fileID: 11400000, guid: c84b1d3d5a799cb41b5c46772d89820f, type: 2}
-    rotation: 0
-    fixedPosition: 0
-    fixedRotation: 0
-    locked: 1
-  - tile: {fileID: 11400000, guid: 2af5ff51367882540847ad219220bb4b, type: 2}
-    rotation: 0
-    fixedPosition: 1
-    fixedRotation: 0
-    locked: 1
   - tile: {fileID: 11400000, guid: a838cfda6b830414fa87aef93d5b4c7a, type: 2}
     rotation: 0
     fixedPosition: 1
     fixedRotation: 0
     locked: 1
-  - tile: {fileID: 11400000, guid: 7d10e97148b15374b972247418a25d57, type: 2}
+  - tile: {fileID: 11400000, guid: 2af5ff51367882540847ad219220bb4b, type: 2}
     rotation: 0
     fixedPosition: 1
     fixedRotation: 0
@@ -200,7 +200,7 @@ MonoBehaviour:
     fixedPosition: 1
     fixedRotation: 0
     locked: 1
-  - tile: {fileID: 11400000, guid: 7d10e97148b15374b972247418a25d57, type: 2}
+  - tile: {fileID: 11400000, guid: 2af5ff51367882540847ad219220bb4b, type: 2}
     rotation: 0
     fixedPosition: 1
     fixedRotation: 0
@@ -210,7 +210,7 @@ MonoBehaviour:
     fixedPosition: 1
     fixedRotation: 0
     locked: 1
-  - tile: {fileID: 11400000, guid: c84b1d3d5a799cb41b5c46772d89820f, type: 2}
+  - tile: {fileID: 11400000, guid: 2af5ff51367882540847ad219220bb4b, type: 2}
     rotation: 0
     fixedPosition: 1
     fixedRotation: 0
