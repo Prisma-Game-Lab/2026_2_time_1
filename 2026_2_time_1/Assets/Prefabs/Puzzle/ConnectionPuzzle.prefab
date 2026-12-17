@@ -145,7 +145,8 @@ MonoBehaviour:
   completeDelay: 0.8
   solvedStateIds:
   - Luz
-  solvedStateIds2: []
+  solvedStateIds2:
+  - Luz2
   unlockStateId: DisjuntorDestrancado
   keyItem: {fileID: 11400000, guid: fa459dfaf979c3544bccc60a15682e36, type: 2}
   lockedCover: {fileID: 7645268282915658680}

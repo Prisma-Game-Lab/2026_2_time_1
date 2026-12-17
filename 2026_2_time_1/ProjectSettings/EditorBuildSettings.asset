@@ -24,6 +24,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Playteste/maquete.unity
     guid: 6806adea2fa34354da1cd84966567914
   - enabled: 1
+    path: Assets/Scenes/Playteste/Cuzinha 1.unity
+    guid: 49f9d0b6fe3a17148a0892abd2026265
+  - enabled: 1
     path: Assets/Scenes/Playteste/Relogio.unity
     guid: 4fb9a49e8e19ba24ab792506df7368b2
   - enabled: 1
