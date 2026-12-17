@@ -28,6 +28,12 @@ public class Inventory : MonoBehaviour
     private RectTransform dragCanvas;
     private int draggingIndex = -1;
 
+    // Open/closed state shared by every scene's inventory; null until the first one decides
+    private static bool? lastOpen;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetLastOpen() => lastOpen = null;
+
     public event Action OnInventoryChanged;
 
     public IReadOnlyList<CollectibleItem> Items => slots;
@@ -70,7 +76,7 @@ public class Inventory : MonoBehaviour
 
         CreateDragIcon();
         RefreshUI();
-        SetOpen(startOpen);
+        SetOpen(lastOpen ?? startOpen);
     }
 
     private void OnEnable()
@@ -122,6 +128,7 @@ public class Inventory : MonoBehaviour
         if (!open)
             CancelDrag();
         slotsPanel.gameObject.SetActive(open);
+        lastOpen = open;
     }
 
     public bool AddItem(CollectibleItem item)
