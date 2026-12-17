@@ -1197,6 +1197,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogoLog
       objectReference: {fileID: 0}
+    - target: {fileID: 2429280188485617415, guid: 068d4748465d3d447863efa4507dcea4, type: 3}
+      propertyPath: m_Value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2614508038749398224, guid: 068d4748465d3d447863efa4507dcea4, type: 3}
       propertyPath: m_Pivot.x
       value: 0
