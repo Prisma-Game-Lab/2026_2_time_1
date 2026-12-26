@@ -21,13 +21,15 @@ public class PauseAudioController : MonoBehaviour
     private void Start()
     {
         gameStatusInstance = RuntimeManager.CreateInstance(eventPath);
-
-        // Start the event once.
         gameStatusInstance.start();
 
-        SetPaused(false);
-    }
+        isPaused = false;
 
+        RuntimeManager.StudioSystem.setParameterByName(
+            parameterName,
+            runningValue
+        );
+    }
     public void SetPaused(bool pause)
     {
         if (isPaused == pause)

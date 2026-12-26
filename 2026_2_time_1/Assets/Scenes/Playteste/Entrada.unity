@@ -2891,6 +2891,7 @@ GameObject:
   m_Component:
   - component: {fileID: 952532036}
   - component: {fileID: 952532035}
+  - component: {fileID: 952532037}
   m_Layer: 5
   m_Name: PauseMenuScript
   m_TagString: Untagged
@@ -2911,6 +2912,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pauseMenu: {fileID: 91432168}
+  pauseAudio: {fileID: 952532037}
 --- !u!224 &952532036
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2930,6 +2932,22 @@ RectTransform:
   m_AnchoredPosition: {x: 959.99994, y: 447.76767}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &952532037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952532034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5735b1944dfd54b559cc485441806659, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventPath: event:/GameStatus
+  parameterName: GamePaused
+  pausedValue: 0
+  runningValue: 1
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -5090,6 +5108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pauseMenu: {fileID: 1672884647}
+  pauseAudio: {fileID: 0}
 --- !u!4 &1787242196
 Transform:
   m_ObjectHideFlags: 0
@@ -5220,6 +5239,10 @@ PrefabInstance:
     - target: {fileID: 6257958838516404676, guid: 068d4748465d3d447863efa4507dcea4, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7298888396481394426, guid: 068d4748465d3d447863efa4507dcea4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -40
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
