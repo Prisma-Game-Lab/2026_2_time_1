@@ -1131,6 +1131,20 @@ MonoBehaviour:
       Data3: -317170764
       Data4: 301833551
     Path: event:/MX_Trilha
+  <playerFootsteps>k__BackingField:
+    Guid:
+      Data1: 2024966507
+      Data2: 1123895524
+      Data3: -661152894
+      Data4: 1293636916
+    Path: event:/SFX_Footsteps
+  <doorHandle>k__BackingField:
+    Guid:
+      Data1: -1088294846
+      Data2: 1244814806
+      Data3: -2130922585
+      Data4: -206834831
+    Path: event:/SFX_DoorHandles
 --- !u!4 &1271597370
 Transform:
   m_ObjectHideFlags: 0

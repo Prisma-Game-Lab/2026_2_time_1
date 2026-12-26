@@ -19,6 +19,13 @@ public class Door : MonoBehaviour
             return;
 
         opening = true;
+
+
+        AudioManager.instance.PlayOneShot(
+        FMODEvents.instance.playerFootsteps,
+        transform.position
+        );
+
         StartCoroutine(OpenRoutine());
     }
 

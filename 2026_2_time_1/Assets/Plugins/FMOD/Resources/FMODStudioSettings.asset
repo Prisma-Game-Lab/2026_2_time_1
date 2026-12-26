@@ -404,13 +404,8 @@ MonoBehaviour:
   Plugins: []
   MasterBanks:
   - Master
-  - Desktop/Master
   Banks:
   - Ambience
-  - Desktop/Ambience
-  - Desktop/MX
-  - Desktop/Piano
-  - Desktop/SFX
   - MX
   - Piano
   - SFX

@@ -182,4 +182,10 @@ public class AudioManager : MonoBehaviour
 
         pianoInstance.release();
     }
+
+    public void PlayDoorHandle()
+{
+    RuntimeManager.PlayOneShot(FMODEvents.instance.doorHandle);
 }
+}
+

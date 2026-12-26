@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{4371a728-81c4-46fc-80e8-9d74a1a4013b}">
+		<property name="assetPath">
+			<value>SFX/Footsteps/Step2.WAV</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>96</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.73413541666666671</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{705b259e-9413-4223-9c88-ca3f884d2e8c}</destination>
+		</relationship>
+	</object>
+</objects>

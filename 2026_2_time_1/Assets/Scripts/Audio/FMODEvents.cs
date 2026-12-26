@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,8 +12,9 @@ public class FMODEvents : MonoBehaviour
     [field: Header("Music")]
     [field: SerializeField] public EventReference music { get; private set; }
 
-    //[field: Header("Player SFX")]
-    // [field: SerializeField] public EventReference playerFootsteps { get; private set; }
+    [field: Header("Player SFX")]
+    [field: SerializeField] public EventReference playerFootsteps { get; private set; }
+    [field: SerializeField] public EventReference doorHandle { get; private set; }
 
     public static FMODEvents instance { get; private set; }
 
