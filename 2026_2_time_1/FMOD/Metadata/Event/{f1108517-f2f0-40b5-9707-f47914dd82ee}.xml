@@ -84,6 +84,9 @@
 		<property name="length">
 			<value>256</value>
 		</property>
+		<property name="volume">
+			<value>8</value>
+		</property>
 		<relationship name="audioFile">
 			<destination>{e1b096a4-0687-49c0-8da0-9dd354708b3a}</destination>
 		</relationship>

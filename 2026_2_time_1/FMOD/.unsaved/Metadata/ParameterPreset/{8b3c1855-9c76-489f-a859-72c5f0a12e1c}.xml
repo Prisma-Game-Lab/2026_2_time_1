@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{8b3c1855-9c76-489f-a859-72c5f0a12e1c}">
+		<property name="name">
+			<value>PianoRoomActive</value>
+		</property>
+		<relationship name="folder">
+			<destination>{0e1ac9dc-e95c-4c51-ab44-34f3f9951e9e}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{8e77566e-ce26-47cf-8474-9beb290929bc}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{8e77566e-ce26-47cf-8474-9beb290929bc}">
+		<property name="parameterType">
+			<value>1</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

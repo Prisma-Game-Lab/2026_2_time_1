@@ -37,7 +37,7 @@ public class PuzzlePiano : MonoBehaviour
         if (_objetoParaAparecer != null)
             _objetoParaAparecer.SetActive(true);
         else
-            Debug.LogWarning($"[PuzzlePiano] '{name}' não tem objeto para aparecer.");
+            Debug.LogWarning($"[PuzzlePiano] '{name}' nao tem objeto para aparecer.");
         _aoResolver.Invoke();
     }
 }

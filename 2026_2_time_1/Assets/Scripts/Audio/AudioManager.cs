@@ -1,3 +1,4 @@
+using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -58,6 +59,14 @@ public class AudioManager : MonoBehaviour
 
         InitializeAmbience(FMODEvents.instance.ambience);
         InitializeMusic(FMODEvents.instance.music);
+
+        Scene currentScene = SceneManager.GetActiveScene();
+
+        bool pianoRoom =
+            currentScene.name == "Cuzinha" ||
+            currentScene.name == "pianozoom";
+
+        SetPianoRoom(pianoRoom);
     }
 
     private void Update()
@@ -184,8 +193,41 @@ public class AudioManager : MonoBehaviour
     }
 
     public void PlayDoorHandle()
-{
-    RuntimeManager.PlayOneShot(FMODEvents.instance.doorHandle);
-}
+    {
+        RuntimeManager.PlayOneShot(FMODEvents.instance.doorHandle);
+    }
+
+    public void SetPianoRoom(bool inside)
+    {
+        if (!musicEventInstance.isValid())
+            return;
+
+        musicEventInstance.setParameterByName(
+            "PianoRoomRequest",
+            inside ? 1f : 0f
+        );
+    }
+
+
+//adicionar elementos musicais dependendo da cena
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        bool pianoRoom =
+            scene.name == "Cuzinha" ||
+            scene.name == "pianozoom";
+
+        SetPianoRoom(pianoRoom);
+    }
+
 }
 
