@@ -100,7 +100,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{45155efe-44af-43e3-b283-97c8a7ad4ea4}">
 		<property name="volume">
-			<value>-10.5</value>
+			<value>-2.5</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{8b4115f7-9f59-4486-97c0-eaf11cf9b709}</destination>
@@ -116,9 +116,6 @@
 		<property name="start">
 			<value>60</value>
 		</property>
-		<property name="volume">
-			<value>8</value>
-		</property>
 		<relationship name="audioFile">
 			<destination>{997bb610-eb2a-4ed7-bdb2-ece4097f19a7}</destination>
 		</relationship>
@@ -126,9 +123,6 @@
 	<object class="SingleSound" id="{ae6e861b-b17c-4e4c-921e-6d6bd6c24ed4}">
 		<property name="start">
 			<value>61</value>
-		</property>
-		<property name="volume">
-			<value>8</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{d859749f-fe03-4fa4-a82e-fcb445a74b7e}</destination>
@@ -138,9 +132,6 @@
 		<property name="start">
 			<value>62</value>
 		</property>
-		<property name="volume">
-			<value>8</value>
-		</property>
 		<relationship name="audioFile">
 			<destination>{9db4e96d-cfc3-4f3c-ba4d-af9b9c1c2e4f}</destination>
 		</relationship>
@@ -148,9 +139,6 @@
 	<object class="SingleSound" id="{f48b4847-bfbf-4fa7-b465-ce3797215553}">
 		<property name="start">
 			<value>63</value>
-		</property>
-		<property name="volume">
-			<value>8</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{8e7079a3-abcd-473b-b386-0a760d1da6bf}</destination>
@@ -160,9 +148,6 @@
 		<property name="start">
 			<value>64</value>
 		</property>
-		<property name="volume">
-			<value>8</value>
-		</property>
 		<relationship name="audioFile">
 			<destination>{e1449fd0-b271-4d72-a89b-ca115781f3f2}</destination>
 		</relationship>
@@ -170,9 +155,6 @@
 	<object class="SingleSound" id="{4fb3ecd4-65c9-4a70-842f-af13301e1ea1}">
 		<property name="start">
 			<value>65</value>
-		</property>
-		<property name="volume">
-			<value>8</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{685afb94-28f5-466d-b54b-0f337f773d77}</destination>
@@ -182,9 +164,6 @@
 		<property name="start">
 			<value>66</value>
 		</property>
-		<property name="volume">
-			<value>8</value>
-		</property>
 		<relationship name="audioFile">
 			<destination>{e32330d5-6b00-484a-9709-ec359192d071}</destination>
 		</relationship>
@@ -192,9 +171,6 @@
 	<object class="SingleSound" id="{a0abd03f-ad55-4e48-8d93-3061b2c59df3}">
 		<property name="start">
 			<value>67</value>
-		</property>
-		<property name="volume">
-			<value>8</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{caed561e-d188-441c-8e9d-b0ddf7b91f08}</destination>
@@ -204,9 +180,6 @@
 		<property name="start">
 			<value>68</value>
 		</property>
-		<property name="volume">
-			<value>8</value>
-		</property>
 		<relationship name="audioFile">
 			<destination>{e34b14c1-ac86-4dbc-aefd-b5bb7fb67855}</destination>
 		</relationship>
@@ -214,9 +187,6 @@
 	<object class="SingleSound" id="{dab83e4a-af16-4c7c-bffb-3cb1e6475a61}">
 		<property name="start">
 			<value>69</value>
-		</property>
-		<property name="volume">
-			<value>8</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{35fe3161-3603-4596-80e2-ed25c7f6cda6}</destination>
@@ -226,9 +196,6 @@
 		<property name="start">
 			<value>70</value>
 		</property>
-		<property name="volume">
-			<value>8</value>
-		</property>
 		<relationship name="audioFile">
 			<destination>{b901e218-dcd5-4e69-9215-39d47135a65a}</destination>
 		</relationship>
@@ -237,9 +204,6 @@
 		<property name="start">
 			<value>71</value>
 		</property>
-		<property name="volume">
-			<value>8</value>
-		</property>
 		<relationship name="audioFile">
 			<destination>{b5836d35-0ce0-4b89-aa3e-8898debc411d}</destination>
 		</relationship>
@@ -247,9 +211,6 @@
 	<object class="SingleSound" id="{aaff17ef-ae03-4843-b984-3141a3507c53}">
 		<property name="start">
 			<value>72</value>
-		</property>
-		<property name="volume">
-			<value>8</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{74a99fbd-5dbf-46fc-9c95-0f62a1218968}</destination>

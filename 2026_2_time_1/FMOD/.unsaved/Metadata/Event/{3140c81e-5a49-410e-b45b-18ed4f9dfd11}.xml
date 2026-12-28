@@ -329,7 +329,6 @@
 		<property name="quantizationInterval">
 			<value>1</value>
 		</property>
-		<property name="name" />
 		<property name="commandType">
 			<value>3</value>
 		</property>
@@ -445,6 +444,7 @@
 	<object class="MixerBusEffectChain" id="{5ab83394-d3ba-4b11-8f8b-7f9457bef005}">
 		<relationship name="effects">
 			<destination>{859bcee8-53f3-46fc-847d-1ddbb293733c}</destination>
+			<destination>{1b603058-93a7-4d98-bf8c-dc69e564bd09}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{9c722141-c223-4a02-914f-c02227eca59d}" />
@@ -459,6 +459,23 @@
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{859bcee8-53f3-46fc-847d-1ddbb293733c}" />
+	<object class="SFXReverbEffect" id="{1b603058-93a7-4d98-bf8c-dc69e564bd09}">
+		<property name="decayTime">
+			<value>1400</value>
+		</property>
+		<property name="lowShelfGain">
+			<value>-8.5</value>
+		</property>
+		<property name="highCut">
+			<value>4800</value>
+		</property>
+		<property name="wetLevel">
+			<value>-5</value>
+		</property>
+		<property name="dryLevel">
+			<value>-17</value>
+		</property>
+	</object>
 	<object class="AutomationPoint" id="{4e98d843-270b-4560-9160-904603135d3b}">
 		<property name="position">
 			<value>1</value>

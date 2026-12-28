@@ -3,6 +3,7 @@ using System;
 using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
+using FMODUnity;
 
 //CONTROLA O DIÁLOGO
 
@@ -30,6 +31,10 @@ public class DialogoPlayer : MonoBehaviour
     [Header("Efeito de máquina de escrever")]
     [Tooltip("Quantos caracteres aparecem por segundo")]
     [SerializeField, Min(1f)] private float _caracteresPorSegundo = 40f;
+
+
+    [Header("Audio")]
+    [SerializeField] private EventReference typingSound;
 
     [Header("Input")]
     [SerializeField] private InputActionAsset _inputActions;
@@ -160,11 +165,33 @@ public class DialogoPlayer : MonoBehaviour
         int total = _formatoDoTexto.textInfo.characterCount;
 
         float visiveis = 0f;
+        int anterior = 0;
+        int contadorSom = 0;
+
         while (visiveis < total)
         {
             // Time.deltaTime: a escrita para junto com o jogo quando ele é pausado
             visiveis += _caracteresPorSegundo * Time.deltaTime;
-            _formatoDoTexto.maxVisibleCharacters = Mathf.Min((int)visiveis, total);
+
+            int atual = Mathf.Min((int)visiveis, total);
+            _formatoDoTexto.maxVisibleCharacters = atual;
+
+            // Toca um som para cada novo caractere visível
+            for (int i = anterior; i < atual; i++)
+            {
+                if (!char.IsWhiteSpace(_formatoDoTexto.textInfo.characterInfo[i].character))
+                {
+                    contadorSom++;
+
+                    if (contadorSom >= 2)
+                    {
+                        AudioManager.instance.PlayOneShot(typingSound, Vector3.zero);
+                        contadorSom = 0;
+                    }
+                }
+            }
+
+            anterior = atual;
             yield return null;
         }
 

@@ -3056,6 +3056,13 @@ MonoBehaviour:
   _formatoDoTexto: {fileID: 1700308080}
   _indicador: {fileID: 612051428}
   _caracteresPorSegundo: 40
+  typingSound:
+    Guid:
+      Data1: -121224869
+      Data2: 1269516690
+      Data3: -112693361
+      Data4: 1350834008
+    Path: event:/SFX_Dialogo
   _inputActions: {fileID: -944628639613478452, guid: cf0a81393ad3ba24697e07afbc801266, type: 3}
 --- !u!1 &1054730790
 GameObject:
