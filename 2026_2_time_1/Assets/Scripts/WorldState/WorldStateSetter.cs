@@ -13,7 +13,12 @@ public class WorldStateSetter : MonoBehaviour
     public void Set(string stateId)
     {
         if (WorldState.Set(stateId))
+        {
             PlaySound();
+
+            if (stateId == "Quadro")
+                AudioManager.instance.PlayQuadroSFX();
+        }
     }
 
     public void Unset(string stateId)

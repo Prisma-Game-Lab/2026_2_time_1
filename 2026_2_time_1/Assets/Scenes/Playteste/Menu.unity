@@ -1145,6 +1145,13 @@ MonoBehaviour:
       Data3: -2130922585
       Data4: -206834831
     Path: event:/SFX_DoorHandles
+  <quadroSFX>k__BackingField:
+    Guid:
+      Data1: -1393034204
+      Data2: 1079007397
+      Data3: -1086809180
+      Data4: -809302162
+    Path: event:/SFX_Quadro
 --- !u!4 &1271597370
 Transform:
   m_ObjectHideFlags: 0

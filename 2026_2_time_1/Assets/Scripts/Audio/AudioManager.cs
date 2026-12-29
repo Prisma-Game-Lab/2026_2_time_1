@@ -192,10 +192,34 @@ public class AudioManager : MonoBehaviour
         pianoInstance.release();
     }
 
+
+    
     public void PlayDoorHandle()
     {
         RuntimeManager.PlayOneShot(FMODEvents.instance.doorHandle);
     }
+
+    public void PlayQuadroSFX()
+    {
+        Debug.Log("PlayQuadroSFX called");
+
+        if (FMODEvents.instance == null)
+        {
+            Debug.LogError("FMODEvents instance is NULL");
+            return;
+        }
+
+        if (FMODEvents.instance.quadroSFX.IsNull)
+        {
+            Debug.LogError("Quadro SFX EventReference is empty");
+            return;
+        }
+
+        Debug.Log("Playing Quadro SFX");
+        RuntimeManager.PlayOneShot(FMODEvents.instance.quadroSFX);
+    }
+
+//ENTREI NO QUARTO PIANO COMECAR LOOP
 
     public void SetPianoRoom(bool inside)
     {

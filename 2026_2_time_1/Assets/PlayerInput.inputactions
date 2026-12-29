@@ -28,7 +28,7 @@
                     "name": "ToggleInventory",
                     "type": "Button",
                     "id": "7c594446-4f75-4311-a6b4-79937993aaf7",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false

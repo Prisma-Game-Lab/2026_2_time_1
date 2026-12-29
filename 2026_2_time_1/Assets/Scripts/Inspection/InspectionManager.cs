@@ -1,7 +1,9 @@
+
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using FMODUnity;
 
 public class InspectionManager : MonoBehaviour
 {
@@ -59,6 +61,8 @@ public class InspectionManager : MonoBehaviour
             return;
 
         Close();
+
+        PlayDoorHandle(source);
 
         // A nested Canvas keeps the size it was saved with in the prefab (usually a scale of 0), so it never shows up
         if (viewPrefab.GetComponentInChildren<Canvas>(true) != null)
@@ -119,5 +123,19 @@ public class InspectionManager : MonoBehaviour
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
         return rect;
+    }
+
+    //SOM
+    private void PlayDoorHandle(WorldItem source)
+    {
+        if (source == null || source.Item == null)
+            return;
+
+        if (source.Item.ItemName == "Disjuntor" &&
+            FMODEvents.instance != null &&
+            !FMODEvents.instance.doorHandle.IsNull)
+        {
+            RuntimeManager.PlayOneShot(FMODEvents.instance.doorHandle);
+        }
     }
 }

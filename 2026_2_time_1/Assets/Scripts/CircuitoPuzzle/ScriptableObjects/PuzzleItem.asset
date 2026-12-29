@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af2418c554eb3474cb22714b6cb32258, type: 3}
   m_Name: PuzzleItem
   m_EditorClassIdentifier: 
-  itemName: 
+  itemName: Disjuntor
   sprite: {fileID: 0}
   inspectView: {fileID: 4509472354510467151, guid: ebb67026c76458546bd42e7af1249dc5, type: 3}

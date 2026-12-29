@@ -30,6 +30,7 @@ public class RevealOnClick : MonoBehaviour
     {
         ApplyState(WorldState.Has(stateId));
     }
+
     public void Reveal()
     {
         if (WorldState.Has(stateId))
@@ -37,11 +38,13 @@ public class RevealOnClick : MonoBehaviour
 
         WorldState.Set(stateId);
 
-        if (!revealSound.IsNull)
-            RuntimeManager.PlayOneShot(revealSound, transform.position);
+        Debug.Log("About to call Quadro SFX");
+
+        AudioManager.instance.PlayQuadroSFX();
 
         ApplyState(true);
     }
+
     private void ApplyState(bool revealed)
     {
         if (revealed && background != null && revealedBackground != null)
