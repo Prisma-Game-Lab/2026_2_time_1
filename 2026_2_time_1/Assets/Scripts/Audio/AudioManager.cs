@@ -21,12 +21,16 @@ public class AudioManager : MonoBehaviour
     private Bus musicBus;
     private Bus ambienceBus;
     private Bus sfxBus;
+    
 
     private List<EventInstance> eventInstances;
     private List<StudioEventEmitter> eventEmitters;
 
     private EventInstance ambienceEventInstance;
     private EventInstance musicEventInstance;
+    private EventInstance lightEventInstance;
+
+    
 
     public static AudioManager instance { get; private set; }
 
@@ -60,6 +64,7 @@ public class AudioManager : MonoBehaviour
         InitializeAmbience(FMODEvents.instance.ambience);
         InitializeMusic(FMODEvents.instance.music);
 
+        //reconhecer quarto do piano
         Scene currentScene = SceneManager.GetActiveScene();
 
         bool pianoRoom =
@@ -67,6 +72,9 @@ public class AudioManager : MonoBehaviour
             currentScene.name == "pianozoom";
 
         SetPianoRoom(pianoRoom);
+
+        //reconhecer luz ligada
+        UpdateLightAmbience(WorldState.Has("Luz"));
     }
 
     private void Update()
@@ -78,6 +86,18 @@ public class AudioManager : MonoBehaviour
         musicBus.setVolume(musicVolume);
         ambienceBus.setVolume(ambienceVolume);
         sfxBus.setVolume(SFXVolume);
+
+        if (lightEventInstance.isValid())
+        {
+            lightEventInstance.getPlaybackState(out PLAYBACK_STATE playbackState);
+
+            if (playbackState == PLAYBACK_STATE.STOPPED)
+            {
+                eventInstances.Remove(lightEventInstance);
+                lightEventInstance.release();
+                lightEventInstance.clearHandle();
+            }
+        }
     }
 
     private void OnDestroy()
@@ -237,11 +257,13 @@ public class AudioManager : MonoBehaviour
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
+        WorldState.Changed += HandleWorldStateChanged;
     }
 
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        WorldState.Changed -= HandleWorldStateChanged;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -253,5 +275,49 @@ public class AudioManager : MonoBehaviour
         SetPianoRoom(pianoRoom);
     }
 
+
+    //LUZ AMBIENCIA
+    private void UpdateLightAmbience(bool isOn)
+    {
+        if (isOn)
+        {
+            if (lightEventInstance.isValid())
+            {
+                lightEventInstance.setParameterByName("LightOn", 1f);
+                return;
+            }
+
+            if (FMODEvents.instance == null ||
+                FMODEvents.instance.lightOnOff.IsNull)
+            {
+                Debug.LogError("Light On/Off event is not assigned.");
+                return;
+            }
+
+            lightEventInstance = CreateInstance(FMODEvents.instance.lightOnOff);
+
+            lightEventInstance.setParameterByName("LightOn", 1f);
+            lightEventInstance.start();
+        }
+        else
+        {
+            if (lightEventInstance.isValid())
+                lightEventInstance.setParameterByName("LightOn", 0f);
+        }
+    }
+
+
+    //Detectar se a luz ligou
+    private void HandleWorldStateChanged(string stateId)
+    {
+        if (stateId != "Luz")
+            return;
+
+        UpdateLightAmbience(WorldState.Has("Luz"));
+    }
 }
+
+
+
+
 

@@ -175,6 +175,13 @@ MonoBehaviour:
   onUnlocked:
     m_PersistentCalls:
       m_Calls: []
+  tileRotateSound:
+    Guid:
+      Data1: -1608509687
+      Data2: 1078062381
+      Data3: 1045986190
+      Data4: 202993814
+    Path: event:/SFX_DisjuntorGirar
 --- !u!114 &3332376913157791905
 MonoBehaviour:
   m_ObjectHideFlags: 0

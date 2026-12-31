@@ -1124,6 +1124,13 @@ MonoBehaviour:
       Data3: 2046035863
       Data4: -293413612
     Path: event:/Ambience
+  <lightOnOff>k__BackingField:
+    Guid:
+      Data1: 604347873
+      Data2: 1163309977
+      Data3: 476211598
+      Data4: 1345893655
+    Path: event:/Amb_LightOnOff
   <music>k__BackingField:
     Guid:
       Data1: 826329118

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{f5b1db02-be8a-4105-818f-53d22dc9e93d}">
+		<property name="name">
+			<value>pitch variation</value>
+		</property>
+		<relationship name="folder">
+			<destination>{0e1ac9dc-e95c-4c51-ab44-34f3f9951e9e}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{aeb453fd-be31-4cc4-afe6-0cf8770bc4d6}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{aeb453fd-be31-4cc4-afe6-0cf8770bc4d6}">
+		<property name="initialValue">
+			<value>1</value>
+		</property>
+	</object>
+</objects>

@@ -64,6 +64,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{5514c5cf-0a1a-44b7-a861-9a196c0ac30a}">
+		<property name="volume">
+			<value>-3.5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{e93235f6-d483-4a96-84d1-f12f99e3201f}</destination>
 		</relationship>
@@ -118,7 +121,7 @@
 	<object class="MixerBusFader" id="{5e556670-e335-4e7b-bb59-40e80b76771c}" />
 	<object class="ThreeEQEffect" id="{33da1fd1-dc38-439a-be73-2e282e123b92}">
 		<property name="lowGain">
-			<value>5</value>
+			<value>1</value>
 		</property>
 		<property name="midGain">
 			<value>-10</value>

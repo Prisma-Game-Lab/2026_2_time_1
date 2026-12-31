@@ -5,6 +5,7 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using FMODUnity;
 public class ConnectionPuzzleView : InspectView
 {
     [SerializeField] private ConnectionPuzzleLayout layout;
@@ -24,18 +25,18 @@ public class ConnectionPuzzleView : InspectView
     [SerializeField] private float completeDelay = 0.8f;
 
     [Header("Estado salvo")]
-    [Tooltip("Ligadas quando a saída principal recebe energia, desligadas quando perde")]
+    [Tooltip("Ligadas quando a saï¿½da principal recebe energia, desligadas quando perde")]
     [SerializeField] private string[] solvedStateIds;
-    [Tooltip("Ligadas quando a segunda saída  recebe energia, desligadas quando perde")]
+    [Tooltip("Ligadas quando a segunda saï¿½da  recebe energia, desligadas quando perde")]
     [SerializeField] private string[] solvedStateIds2;
 
     [Header("Parte trancada")]
     [SerializeField] private string unlockStateId;
     [Tooltip("Marque Destroy On Use no item se ela deve sumir.")]
     [SerializeField] private CollectibleItem keyItem;
-    [Tooltip("Objeto por cima da área trancada,some ao destrancar.")]
+    [Tooltip("Objeto por cima da ï¿½rea trancada,some ao destrancar.")]
     [SerializeField] private GameObject lockedCover;
-    [Tooltip("Fechar o puzzle depois de resolver a segunda saída, como acontece com a primeira")]
+    [Tooltip("Fechar o puzzle depois de resolver a segunda saï¿½da, como acontece com a primeira")]
     [SerializeField] private bool closeOnSolved2 = true;
 
     [Header("Events)")]
@@ -47,6 +48,9 @@ public class ConnectionPuzzleView : InspectView
     [SerializeField] private UnityEvent onSolved2 = new UnityEvent();
     [SerializeField] private UnityEvent onUnsolved2 = new UnityEvent();
     [SerializeField] private UnityEvent onUnlocked = new UnityEvent();
+
+    [Header("Audio")]
+    [SerializeField] private EventReference tileRotateSound;
 
     private ConnectionPuzzleState state;
     private ConnectionCell[] cells;
@@ -166,6 +170,12 @@ public class ConnectionPuzzleView : InspectView
 
         state.Slots[index].rotation = ((slot.rotation + steps) % 4 + 4) % 4;
         onTileRotated.Invoke();
+
+        //AUDIO
+        if (!tileRotateSound.IsNull)
+        RuntimeManager.PlayOneShot(tileRotateSound);
+        //
+        
         Changed(instant: false);
     }
     public bool BeginDrag(int index, PointerEventData eventData)
