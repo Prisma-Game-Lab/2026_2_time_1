@@ -74,7 +74,7 @@ public class AudioManager : MonoBehaviour
         SetPianoRoom(pianoRoom);
 
         //reconhecer luz ligada
-        UpdateLightAmbience(WorldState.Has("Luz"));
+        UpdateLightAmbience(WorldState.Has("Luz") || WorldState.Has("Luz2"));
     }
 
     private void Update()
@@ -310,10 +310,13 @@ public class AudioManager : MonoBehaviour
     //Detectar se a luz ligou
     private void HandleWorldStateChanged(string stateId)
     {
-        if (stateId != "Luz")
+        if (stateId != "Luz" && stateId != "Luz2")
             return;
 
-        UpdateLightAmbience(WorldState.Has("Luz"));
+        bool algumaLuzLigada =
+            WorldState.Has("Luz") || WorldState.Has("Luz2");
+
+        UpdateLightAmbience(algumaLuzLigada);
     }
 }
 
