@@ -78,6 +78,9 @@
 		<property name="length">
 			<value>2</value>
 		</property>
+		<property name="playlistMode">
+			<value>1</value>
+		</property>
 		<relationship name="modulators">
 			<destination>{59e2c96d-fce9-4bc1-a3e4-982ce3798ee5}</destination>
 			<destination>{cbc50e33-1c13-4862-ae35-b6bdab3a9b07}</destination>
@@ -97,6 +100,7 @@
 	<object class="MixerBusEffectChain" id="{50317ded-c510-483e-95db-3662a954b984}">
 		<relationship name="effects">
 			<destination>{0d6f45d4-9a0e-4940-8b86-af04f0f3649a}</destination>
+			<destination>{ff21330f-166e-4fb7-8b52-081681fabb96}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{05ba892d-d751-4397-ba32-3b6a0b4a44ea}" />
@@ -130,10 +134,29 @@
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{36c50d0d-d266-411a-a207-85067ca89b99}">
+		<property name="volume">
+			<value>-4</value>
+		</property>
 		<relationship name="audioFile">
 			<destination>{29fbb717-34c3-47d2-8cb6-c73f9112347e}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{99034ca7-7ea7-49a6-a2cc-c4991fcb2b58}" />
 	<object class="MixerBusFader" id="{0d6f45d4-9a0e-4940-8b86-af04f0f3649a}" />
+	<object class="ThreeEQEffect" id="{ff21330f-166e-4fb7-8b52-081681fabb96}">
+		<property name="highGain">
+			<value>-3</value>
+		</property>
+		<relationship name="modulators">
+			<destination>{9f8766a4-df49-4160-88af-c7b992179489}</destination>
+		</relationship>
+	</object>
+	<object class="RandomizerModulator" id="{9f8766a4-df49-4160-88af-c7b992179489}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>highGain</value>
+		</property>
+		<property name="amount">
+			<value>10.5</value>
+		</property>
+	</object>
 </objects>
